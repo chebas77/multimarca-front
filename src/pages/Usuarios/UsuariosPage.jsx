@@ -1,13 +1,10 @@
 import { useState } from 'react'
 import { useCrud } from '../../lib/useCrud'
-import { useFeedback } from '../../lib/useFeedback'
-import { parseApiError } from '../../lib/api'
+import { useConfirm } from '../../context/ConfirmContext'
 import Table from '../../components/Table'
 import Modal from '../../components/Modal'
 import Input from '../../components/Input'
 import Button from '../../components/Button'
-import ErrorBanner from '../../components/ErrorBanner'
-import SuccessBanner from '../../components/SuccessBanner'
 import './Usuarios.css'
 
 const FORM_VACIO = { nombre: '', email: '', dni: '', password: '', rolId: '' }
@@ -15,17 +12,15 @@ const FORM_VACIO = { nombre: '', email: '', dni: '', password: '', rolId: '' }
 export default function UsuariosPage() {
   const { items, loading, error, create, update, remove } = useCrud('/usuarios')
   const { items: roles } = useCrud('/usuarios/roles')
+  const confirmar = useConfirm()
 
   const [modalAbierto, setModalAbierto] = useState(false)
   const [editando, setEditando] = useState(null)
   const [form, setForm] = useState(FORM_VACIO)
-  const [formError, setFormError] = useState(null)
-  const [successMessage, setSuccessMessage] = useFeedback()
 
   const abrirCrear = () => {
     setEditando(null)
     setForm(FORM_VACIO)
-    setFormError(null)
     setModalAbierto(true)
   }
 
@@ -38,13 +33,11 @@ export default function UsuariosPage() {
       password: '',
       rolId: usuario.rolId ? String(usuario.rolId) : '',
     })
-    setFormError(null)
     setModalAbierto(true)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setFormError(null)
 
     const payload = {
       nombre: form.nombre,
@@ -59,21 +52,22 @@ export default function UsuariosPage() {
     try {
       if (editando) {
         await update(editando.id, payload)
-        setSuccessMessage('Usuario actualizado correctamente.')
       } else {
         await create(payload)
-        setSuccessMessage('Usuario creado correctamente.')
       }
       setModalAbierto(false)
-    } catch (err) {
-      setFormError(parseApiError(err, 'No se pudo guardar el usuario'))
+    } catch {
+      // el toast global ya mostró el error (interceptor de axios, src/lib/api.js)
     }
   }
 
   const handleEliminar = async (usuario) => {
-    if (!window.confirm(`¿Eliminar al usuario "${usuario.nombre}"?`)) return
-    await remove(usuario.id)
-    setSuccessMessage('Usuario eliminado correctamente.')
+    if (!(await confirmar(`¿Eliminar al usuario "${usuario.nombre}"?`))) return
+    try {
+      await remove(usuario.id)
+    } catch {
+      // el toast global ya mostró el error
+    }
   }
 
   const columns = [
@@ -118,8 +112,7 @@ export default function UsuariosPage() {
       </div>
 
       {loading && <p>Cargando...</p>}
-      <ErrorBanner error={error} />
-      <SuccessBanner message={successMessage} />
+      {error && <p>{error.message}</p>}
       {!loading && !error && <Table columns={columns} rows={items} />}
 
       <Modal open={modalAbierto} onClose={() => setModalAbierto(false)}>
@@ -168,7 +161,6 @@ export default function UsuariosPage() {
               ))}
             </select>
           </label>
-          <ErrorBanner error={formError} />
           <div className="module-form-actions">
             <Button variant="secondary" type="button" onClick={() => setModalAbierto(false)}>
               Cancelar

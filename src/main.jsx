@@ -4,13 +4,19 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import { NegocioProvider } from './context/NegocioContext.jsx'
+import { ToastProvider } from './context/ToastContext.jsx'
+import { ConfirmProvider } from './context/ConfirmContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <NegocioProvider>
-        <App />
-      </NegocioProvider>
+      <ToastProvider>
+        <ConfirmProvider>
+          <NegocioProvider>
+            <App />
+          </NegocioProvider>
+        </ConfirmProvider>
+      </ToastProvider>
     </BrowserRouter>
   </StrictMode>,
 )

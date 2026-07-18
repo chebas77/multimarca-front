@@ -1,13 +1,10 @@
 import { useState } from 'react'
 import { useCrud } from '../../lib/useCrud'
-import { useFeedback } from '../../lib/useFeedback'
-import { parseApiError } from '../../lib/api'
+import { useConfirm } from '../../context/ConfirmContext'
 import Table from '../../components/Table'
 import Modal from '../../components/Modal'
 import Input from '../../components/Input'
 import Button from '../../components/Button'
-import ErrorBanner from '../../components/ErrorBanner'
-import SuccessBanner from '../../components/SuccessBanner'
 import './Negocios.css'
 
 const FORM_VACIO = {
@@ -22,17 +19,15 @@ export default function NegociosPage() {
   const { items, loading, error, create, update, remove } = useCrud('/negocios')
   const { items: tipos } = useCrud('/negocios/tipos')
   const { items: franquicias } = useCrud('/franquicias')
+  const confirmar = useConfirm()
 
   const [modalAbierto, setModalAbierto] = useState(false)
   const [editando, setEditando] = useState(null)
   const [form, setForm] = useState(FORM_VACIO)
-  const [formError, setFormError] = useState(null)
-  const [successMessage, setSuccessMessage] = useFeedback()
 
   const abrirCrear = () => {
     setEditando(null)
     setForm(FORM_VACIO)
-    setFormError(null)
     setModalAbierto(true)
   }
 
@@ -45,13 +40,11 @@ export default function NegociosPage() {
       tipoNegocioId: String(negocio.tipoNegocioId),
       franquiciaId: negocio.franquiciaId ? String(negocio.franquiciaId) : '',
     })
-    setFormError(null)
     setModalAbierto(true)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setFormError(null)
     const payload = {
       ...form,
       tipoNegocioId: Number(form.tipoNegocioId),
@@ -60,21 +53,22 @@ export default function NegociosPage() {
     try {
       if (editando) {
         await update(editando.id, payload)
-        setSuccessMessage('Negocio actualizado correctamente.')
       } else {
         await create(payload)
-        setSuccessMessage('Negocio creado correctamente.')
       }
       setModalAbierto(false)
-    } catch (err) {
-      setFormError(parseApiError(err, 'No se pudo guardar el negocio'))
+    } catch {
+      // el toast global ya mostró el error (interceptor de axios, src/lib/api.js)
     }
   }
 
   const handleEliminar = async (negocio) => {
-    if (!window.confirm(`¿Eliminar el negocio "${negocio.nombre}"?`)) return
-    await remove(negocio.id)
-    setSuccessMessage('Negocio eliminado correctamente.')
+    if (!(await confirmar(`¿Eliminar el negocio "${negocio.nombre}"?`))) return
+    try {
+      await remove(negocio.id)
+    } catch {
+      // el toast global ya mostró el error
+    }
   }
 
   const columns = [
@@ -120,8 +114,7 @@ export default function NegociosPage() {
       </div>
 
       {loading && <p>Cargando...</p>}
-      <ErrorBanner error={error} />
-      <SuccessBanner message={successMessage} />
+      {error && <p>{error.message}</p>}
       {!loading && !error && <Table columns={columns} rows={items} />}
 
       <Modal open={modalAbierto} onClose={() => setModalAbierto(false)}>
@@ -174,7 +167,6 @@ export default function NegociosPage() {
             value={form.horario}
             onChange={(e) => setForm({ ...form, horario: e.target.value })}
           />
-          <ErrorBanner error={formError} />
           <div className="module-form-actions">
             <Button variant="secondary" type="button" onClick={() => setModalAbierto(false)}>
               Cancelar

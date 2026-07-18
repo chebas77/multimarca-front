@@ -1,60 +1,54 @@
 import { useState } from 'react'
 import { useCrud } from '../../lib/useCrud'
-import { useFeedback } from '../../lib/useFeedback'
-import { parseApiError } from '../../lib/api'
+import { useConfirm } from '../../context/ConfirmContext'
 import Table from '../../components/Table'
 import Modal from '../../components/Modal'
 import Input from '../../components/Input'
 import Button from '../../components/Button'
-import ErrorBanner from '../../components/ErrorBanner'
-import SuccessBanner from '../../components/SuccessBanner'
 import './Franquicias.css'
 
 const FORM_VACIO = { nombre: '' }
 
 export default function FranquiciasPage() {
   const { items, loading, error, create, update, remove } = useCrud('/franquicias')
+  const confirmar = useConfirm()
   const [modalAbierto, setModalAbierto] = useState(false)
   const [editando, setEditando] = useState(null)
   const [form, setForm] = useState(FORM_VACIO)
-  const [formError, setFormError] = useState(null)
-  const [successMessage, setSuccessMessage] = useFeedback()
 
   const abrirCrear = () => {
     setEditando(null)
     setForm(FORM_VACIO)
-    setFormError(null)
     setModalAbierto(true)
   }
 
   const abrirEditar = (franquicia) => {
     setEditando(franquicia)
     setForm({ nombre: franquicia.nombre })
-    setFormError(null)
     setModalAbierto(true)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setFormError(null)
     try {
       if (editando) {
         await update(editando.id, form)
-        setSuccessMessage('Franquicia actualizada correctamente.')
       } else {
         await create(form)
-        setSuccessMessage('Franquicia creada correctamente.')
       }
       setModalAbierto(false)
-    } catch (err) {
-      setFormError(parseApiError(err, 'No se pudo guardar la franquicia'))
+    } catch {
+      // el toast global ya mostró el error (interceptor de axios, src/lib/api.js)
     }
   }
 
   const handleEliminar = async (franquicia) => {
-    if (!window.confirm(`¿Eliminar la franquicia "${franquicia.nombre}"?`)) return
-    await remove(franquicia.id)
-    setSuccessMessage('Franquicia eliminada correctamente.')
+    if (!(await confirmar(`¿Eliminar la franquicia "${franquicia.nombre}"?`))) return
+    try {
+      await remove(franquicia.id)
+    } catch {
+      // el toast global ya mostró el error
+    }
   }
 
   const columns = [
@@ -90,8 +84,7 @@ export default function FranquiciasPage() {
       </div>
 
       {loading && <p>Cargando...</p>}
-      <ErrorBanner error={error} />
-      <SuccessBanner message={successMessage} />
+      {error && <p>{error.message}</p>}
       {!loading && !error && <Table columns={columns} rows={items} />}
 
       <Modal open={modalAbierto} onClose={() => setModalAbierto(false)}>
@@ -103,7 +96,6 @@ export default function FranquiciasPage() {
             onChange={(e) => setForm({ ...form, nombre: e.target.value })}
             required
           />
-          <ErrorBanner error={formError} />
           <div className="module-form-actions">
             <Button variant="secondary" type="button" onClick={() => setModalAbierto(false)}>
               Cancelar

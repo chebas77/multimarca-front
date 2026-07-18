@@ -1,20 +1,17 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import api, { parseApiError } from '../../lib/api'
+import api from '../../lib/api'
 import Input from '../../components/Input'
 import Button from '../../components/Button'
-import ErrorBanner from '../../components/ErrorBanner'
 
 export default function LoginPage() {
   const navigate = useNavigate()
   const [dni, setDni] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setError(null)
     setLoading(true)
 
     try {
@@ -22,8 +19,8 @@ export default function LoginPage() {
       localStorage.setItem('token', data.token)
       localStorage.setItem('usuario', JSON.stringify(data.usuario))
       navigate('/negocios')
-    } catch (err) {
-      setError(parseApiError(err, 'No se pudo iniciar sesión'))
+    } catch {
+      // el toast global ya mostró el error (interceptor de axios, src/lib/api.js)
     } finally {
       setLoading(false)
     }
@@ -46,7 +43,6 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        <ErrorBanner error={error} />
         <Button type="submit" disabled={loading}>
           {loading ? 'Ingresando...' : 'Ingresar'}
         </Button>
