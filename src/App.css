@@ -1,45 +1,15 @@
 .app-layout {
   display: flex;
+  width: 100%;
   min-height: 100vh;
   background: var(--color-bg);
-}
-
-.app-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px 16px;
-  border-right: 1px solid var(--border);
-  min-width: 200px;
-  background: var(--color-card);
-}
-
-.app-brand {
-  font-size: 20px;
-  font-weight: 700;
-  margin: 0 0 16px;
-  padding: 0 12px;
-  background: var(--gradient-brand);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.app-nav a {
-  text-decoration: none;
-  color: var(--text-h);
-  padding: 8px 12px;
-  border-radius: 6px;
-}
-
-.app-nav a.active {
-  background: var(--accent-bg);
-  color: var(--accent);
 }
 
 main {
   flex: 1;
   padding: 32px;
+  overflow-y: auto;
+  background: var(--color-bg);
 }
 
 .login-page {
