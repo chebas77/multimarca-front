@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import api from '../../lib/api'
+import api, { parseApiError } from '../../lib/api'
 import Input from '../../components/Input'
 import Button from '../../components/Button'
+import ErrorBanner from '../../components/ErrorBanner'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -22,7 +23,7 @@ export default function LoginPage() {
       localStorage.setItem('usuario', JSON.stringify(data.usuario))
       navigate('/negocios')
     } catch (err) {
-      setError(err.response?.data?.error ?? 'No se pudo iniciar sesión')
+      setError(parseApiError(err, 'No se pudo iniciar sesión'))
     } finally {
       setLoading(false)
     }
@@ -45,7 +46,7 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        {error && <p className="login-error">{error}</p>}
+        <ErrorBanner error={error} />
         <Button type="submit" disabled={loading}>
           {loading ? 'Ingresando...' : 'Ingresar'}
         </Button>

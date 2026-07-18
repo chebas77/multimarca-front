@@ -1,0 +1,24 @@
+/* Estilos propios de la página Negocios — prefijo negocios- para no
+   cruzarse con los de otros módulos (ver AGENTS.md, sección de CSS). */
+
+.negocios-page h1 {
+  margin-bottom: 4px;
+}
+
+.negocios-subtitle {
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.negocios-badge-independiente {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.negocios-badge-franquicia {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+}

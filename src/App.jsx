@@ -10,6 +10,7 @@ function AppLayout() {
   return (
     <div className="app-layout">
       <nav className="app-nav">
+        <span className="app-brand">Multimarca</span>
         <NavLink to="/negocios">Negocios</NavLink>
         <NavLink to="/franquicias">Franquicias</NavLink>
         <NavLink to="/usuarios">Usuarios</NavLink>

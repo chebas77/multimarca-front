@@ -1,0 +1,30 @@
+/* Estilos propios de la página Usuarios — prefijo usuarios- para no
+   cruzarse con los de otros módulos (ver AGENTS.md, sección de CSS). */
+
+.usuarios-page h1 {
+  margin-bottom: 4px;
+}
+
+.usuarios-subtitle {
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.usuarios-rol-badge {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.usuarios-sin-rol {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.usuarios-form-hint {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: -8px 0 0;
+}

@@ -1,0 +1,17 @@
+/* Estilos propios de la página Franquicias — prefijo franquicias- para no
+   cruzarse con los de otros módulos (ver AGENTS.md, sección de CSS). */
+
+.franquicias-page h1 {
+  margin-bottom: 4px;
+}
+
+.franquicias-subtitle {
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.franquicias-codigo {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
