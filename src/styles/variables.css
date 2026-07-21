@@ -109,6 +109,41 @@ body {
   line-height: 1.5;
 }
 
+/* Tema Claro (Light Theme) */
+:root.light-theme {
+  /* Base colors - Claros y limpios */
+  --color-bg: #f9fafb;
+  --color-card: #ffffff;
+  --color-card-hover: #f3f4f6;
+  --border: #e5e7eb;
+  --border-hover: #d1d5db;
+
+  /* Text colors */
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-tertiary: #6b7280;
+  --text-muted: #9ca3af;
+
+  /* Shadows - Más suaves para tema claro */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.15);
+
+  /* Legacy color names */
+  --text-h: #111827;
+  --color-text-secondary: #374151;
+  --color-text-tertiary: #6b7280;
+  --color-bg-accent: rgba(14, 165, 233, 0.05);
+  --accent-bg: rgba(14, 165, 233, 0.05);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Tema Oscuro (Dark Theme - Default) */
+:root.dark-theme {
+  /* Base colors - Ya están definidas arriba en :root */
+}
+
 /* Scrollbar personalizado */
 ::-webkit-scrollbar {
   width: 8px;

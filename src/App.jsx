@@ -1,4 +1,5 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { ThemeProvider } from './context/ThemeContext'
 import UsuariosPage from './pages/Usuarios/UsuariosPage'
 import NegociosPage from './pages/Negocios/NegociosPage'
 import FranquiciasPage from './pages/Franquicias/FranquiciasPage'
@@ -23,24 +24,26 @@ function AppLayout() {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
+    <ThemeProvider>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
 
-      <Route
-        element={
-          <ProtectedRoute>
-            <AppLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/negocios" element={<NegociosPage />} />
-        <Route path="/franquicias" element={<FranquiciasPage />} />
-        <Route path="/usuarios" element={<UsuariosPage />} />
-        <Route path="/sesiones" element={<SesionesPage />} />
-        <Route path="/gestion-modulos" element={<GestionModulosPage />} />
-      </Route>
-    </Routes>
+        <Route
+          element={
+            <ProtectedRoute>
+              <AppLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/negocios" element={<NegociosPage />} />
+          <Route path="/franquicias" element={<FranquiciasPage />} />
+          <Route path="/usuarios" element={<UsuariosPage />} />
+          <Route path="/sesiones" element={<SesionesPage />} />
+          <Route path="/gestion-modulos" element={<GestionModulosPage />} />
+        </Route>
+      </Routes>
+    </ThemeProvider>
   )
 }
 

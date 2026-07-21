@@ -33,8 +33,8 @@ export default function LoginPage() {
     <section className="login-page">
       <div className="login-container">
         <div className="login-logo">
-          <h1>Multimarca</h1>
-          <p>Sistema de gestión multi-negocio</p>
+          <h1>Vault</h1>
+          <p>Gestor de Franquicias</p>
         </div>
         <div className="login-card">
           <h2>Inicia sesión</h2>
@@ -65,7 +65,7 @@ export default function LoginPage() {
             </Button>
           </form>
           <div className="login-footer">
-            <p>© 2026 Multimarca. Todos los derechos reservados.</p>
+            <p>© 2026 Vault. Todos los derechos reservados.</p>
           </div>
         </div>
       </div>
