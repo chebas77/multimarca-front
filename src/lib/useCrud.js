@@ -15,7 +15,10 @@ export function useCrud(basePath) {
     setError(null)
     try {
       const { data } = await api.get(basePath)
-      setItems(data)
+      // Manejar ApiResponse: los datos están en data.data si es un objeto con estructura ApiResponse
+      // Si data es directamente un array, es una respuesta vieja
+      const items = Array.isArray(data) ? data : data.data || []
+      setItems(items)
     } catch (err) {
       setError(parseApiError(err, 'No se pudo cargar la información'))
     } finally {

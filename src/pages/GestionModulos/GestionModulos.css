@@ -1,0 +1,72 @@
+.gestion-modulos-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 20px;
+}
+
+.gestion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.gestion-modulos-page h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.gestion-modulos-subtitle {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.gestion-modulos-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.modulos-endpoints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-state {
+  padding: 48px 32px;
+  text-align: center;
+  color: #94a3b8;
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 12px;
+}
+
+.empty-state p {
+  margin: 8px 0;
+}
+
+.empty-state p:first-child {
+  font-size: 24px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gestion-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .gestion-modulos-toolbar {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .gestion-modulos-toolbar button {
+    width: 100%;
+  }
+}

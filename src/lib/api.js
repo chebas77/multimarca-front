@@ -55,7 +55,7 @@ api.interceptors.response.use(
 export function parseApiError(err, fallback = 'Ocurrió un error inesperado') {
   return {
     status: err.response?.status ?? null,
-    message: err.response?.data?.error ?? fallback,
+    message: err.response?.data?.message ?? err.response?.data?.error ?? fallback,
   }
 }
 

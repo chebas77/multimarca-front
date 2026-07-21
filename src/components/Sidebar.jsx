@@ -1,9 +1,11 @@
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { usePermisos } from '../hooks/usePermisos'
 import api from '../lib/api'
 import './Sidebar.css'
 
 export default function Sidebar() {
   const navigate = useNavigate()
+  const { modulos, loading } = usePermisos()
 
   const handleLogout = async () => {
     try {
@@ -19,37 +21,42 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="sidebar-brand">
+      <div className="sidebar-brand" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
         <h1>Multimarca</h1>
       </div>
 
       <nav className="sidebar-nav">
+        {/* Módulos según permisos */}
+        {!loading && modulos.length > 0 && (
+          <div className="sidebar-section">
+            <p className="sidebar-section-title">Módulos</p>
+            {modulos.map((modulo) => (
+              <button
+                key={modulo.id}
+                onClick={() => navigate(`/${modulo.slug}`)}
+                className="sidebar-link"
+              >
+                {modulo.nombre}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Secciones de administración */}
         <div className="sidebar-section">
-          <p className="sidebar-section-title">Módulos</p>
-          <NavLink
-            to="/negocios"
-            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
-          >
-            Negocios
-          </NavLink>
-          <NavLink
-            to="/franquicias"
-            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
-          >
-            Franquicias
-          </NavLink>
-          <NavLink
-            to="/usuarios"
-            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
-          >
-            Usuarios
-          </NavLink>
-          <NavLink
-            to="/sesiones"
-            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+          <p className="sidebar-section-title">Administración</p>
+          <button
+            onClick={() => navigate('/sesiones')}
+            className="sidebar-link"
           >
             Sesiones
-          </NavLink>
+          </button>
+          <button
+            onClick={() => navigate('/gestion-modulos')}
+            className="sidebar-link"
+          >
+            Gestión de módulos
+          </button>
         </div>
       </nav>
 

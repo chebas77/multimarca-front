@@ -1,17 +1,92 @@
-/* Estilos propios de la página Franquicias — prefijo franquicias- para no
-   cruzarse con los de otros módulos (ver AGENTS.md, sección de CSS). */
+/* Franquicias Page */
+
+.franquicias-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
 
 .franquicias-page h1 {
-  margin-bottom: 4px;
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-4xl);
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .franquicias-subtitle {
-  color: var(--color-text-secondary);
-  margin-bottom: 20px;
+  color: var(--text-secondary);
+  margin: 0 0 var(--spacing-xl) 0;
+  font-size: var(--font-size-sm);
 }
 
-.franquicias-codigo {
-  font-family: var(--mono);
-  font-size: 14px;
-  color: var(--color-text-secondary);
+.franquicias-toolbar {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.franquicias-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.franquicia-card {
+  background: var(--color-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  transition: all var(--transition-normal);
+}
+
+.franquicia-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.franquicia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-lg);
+}
+
+.franquicia-info h3 {
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+}
+
+.franquicia-desc {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.franquicia-codigo {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-info);
+  background: var(--color-bg);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}
+
+.franquicia-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+@media (max-width: 768px) {
+  .franquicias-toolbar {
+    flex-direction: column;
+  }
+
+  .franquicias-toolbar button {
+    width: 100%;
+  }
+
+  .franquicia-header {
+    flex-direction: column;
+  }
 }

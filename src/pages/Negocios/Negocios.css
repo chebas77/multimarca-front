@@ -1,24 +1,61 @@
-/* Estilos propios de la página Negocios — prefijo negocios- para no
-   cruzarse con los de otros módulos (ver AGENTS.md, sección de CSS). */
+/* Negocios Page */
+
+.negocios-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
 
 .negocios-page h1 {
-  margin-bottom: 4px;
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-4xl);
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .negocios-subtitle {
-  color: var(--color-text-secondary);
-  margin-bottom: 20px;
+  color: var(--text-secondary);
+  margin: 0 0 var(--spacing-xl) 0;
+  font-size: var(--font-size-sm);
+}
+
+.negocios-toolbar {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
 }
 
 .negocios-badge-independiente {
-  color: var(--color-text-secondary);
+  color: var(--text-secondary);
   font-style: italic;
+  font-size: var(--font-size-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
 }
 
 .negocios-badge-franquicia {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-  padding: 2px 8px;
+  background: var(--color-info);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-md);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  display: inline-block;
+}
+
+.negocios-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+  .negocios-toolbar {
+    flex-direction: column;
+  }
+
+  .negocios-toolbar button {
+    width: 100%;
+  }
 }
