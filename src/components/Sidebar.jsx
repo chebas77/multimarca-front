@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from 'react-router-dom'
 import { usePermisos } from '../hooks/usePermisos'
+import { useTheme } from '../context/ThemeContext'
 import api from '../lib/api'
 import './Sidebar.css'
 
@@ -7,6 +8,7 @@ export default function Sidebar() {
   const navigate = useNavigate()
   const location = useLocation()
   const { modulos, loading } = usePermisos()
+  const { isDark, toggleTheme } = useTheme()
 
   const handleLogout = async () => {
     try {
@@ -76,8 +78,12 @@ export default function Sidebar() {
         </div>
       </nav>
 
-      {/* Footer con botón de logout */}
+      {/* Footer con botones */}
       <div className="sidebar-footer">
+        <button className="sidebar-theme-btn" onClick={toggleTheme} title="Cambiar tema">
+          <span className="theme-icon">{isDark ? '☀️' : '🌙'}</span>
+          <span className="theme-label">{isDark ? 'Claro' : 'Oscuro'}</span>
+        </button>
         <button className="sidebar-logout-btn" onClick={handleLogout}>
           <span className="logout-icon">🚪</span>
           <span className="logout-label">Cerrar sesión</span>
