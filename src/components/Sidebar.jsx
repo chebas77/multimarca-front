@@ -1,10 +1,11 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { usePermisos } from '../hooks/usePermisos'
 import api from '../lib/api'
 import './Sidebar.css'
 
 export default function Sidebar() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { modulos, loading } = usePermisos()
 
   const handleLogout = async () => {
@@ -19,12 +20,24 @@ export default function Sidebar() {
     }
   }
 
+  const isActive = (path) => {
+    return location.pathname === path || location.pathname.startsWith(path + '/')
+  }
+
   return (
     <aside className="sidebar">
+      {/* Marca/Logo */}
       <div className="sidebar-brand" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-        <h1>Multimarca</h1>
+        <div className="sidebar-logo">
+          <div className="logo-icon">V</div>
+          <div className="logo-text">
+            <h1>Vault</h1>
+            <p>Gestor de Franquicias</p>
+          </div>
+        </div>
       </div>
 
+      {/* Navegación principal */}
       <nav className="sidebar-nav">
         {/* Módulos según permisos */}
         {!loading && modulos.length > 0 && (
@@ -34,9 +47,10 @@ export default function Sidebar() {
               <button
                 key={modulo.id}
                 onClick={() => navigate(`/${modulo.slug}`)}
-                className="sidebar-link"
+                className={`sidebar-link ${isActive(`/${modulo.slug}`) ? 'active' : ''}`}
               >
-                {modulo.nombre}
+                <span className="sidebar-icon">📦</span>
+                <span className="sidebar-label">{modulo.nombre}</span>
               </button>
             ))}
           </div>
@@ -47,22 +61,26 @@ export default function Sidebar() {
           <p className="sidebar-section-title">Administración</p>
           <button
             onClick={() => navigate('/sesiones')}
-            className="sidebar-link"
+            className={`sidebar-link ${isActive('/sesiones') ? 'active' : ''}`}
           >
-            Sesiones
+            <span className="sidebar-icon">⏱️</span>
+            <span className="sidebar-label">Sesiones</span>
           </button>
           <button
             onClick={() => navigate('/gestion-modulos')}
-            className="sidebar-link"
+            className={`sidebar-link ${isActive('/gestion-modulos') ? 'active' : ''}`}
           >
-            Gestión de módulos
+            <span className="sidebar-icon">⚙️</span>
+            <span className="sidebar-label">Gestión de módulos</span>
           </button>
         </div>
       </nav>
 
+      {/* Footer con botón de logout */}
       <div className="sidebar-footer">
         <button className="sidebar-logout-btn" onClick={handleLogout}>
-          Cerrar sesión
+          <span className="logout-icon">🚪</span>
+          <span className="logout-label">Cerrar sesión</span>
         </button>
       </div>
     </aside>
